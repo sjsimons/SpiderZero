@@ -1,0 +1,11 @@
+# JAX Environment Requirements
+
+# Core JAX library
+jax>=0.4.20
+jaxlib>=0.4.20
+
+# For GPU support (CUDA 12), use instead:
+# jax[cuda12_pip]>=0.4.20
+
+# Optional dependencies for enhanced functionality
+numpy>=1.24.0

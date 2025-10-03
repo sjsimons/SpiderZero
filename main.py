@@ -1,6 +1,5 @@
-from agent import SpiderSolitaireModel, Buffer
+from nnet import SpiderSolitaireModel
 from env import Environment
-from train import train
 import torch
 def main():
 
@@ -9,17 +8,24 @@ def main():
     device = 'cpu'
 
     # Initialize the agent (SpiderSolitaireModel)
-    my_agent = SpiderSolitaireModel(num_stacks=5,device=device)
+    agent = SpiderSolitaireModel(num_stacks=10,device=device)
     
     # Create the environment
-    env = Environment(num_stacks=5,device=device)
+    env = Environment(num_stacks=10, num_suits=1, device=device)
     env.reset()
-    
-    # Initialize the replay buffer
-    buffer = Buffer.Buffer(capacity=10000)
-    
-    # Start the training process
-    train(my_agent, env, buffer)
+
+    for _ in range(5):
+
+        examples = []
+
+        for n in range(2):
+            examples.extend(env.simulate(agent, max_steps=100))
+            print(env.eval)
+        agent.nn_train(examples, batch_size=16, epochs=20)
+
+        examples = []
+
+
 
 if __name__ == "__main__":
     main()
